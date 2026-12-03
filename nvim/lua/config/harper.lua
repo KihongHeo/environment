@@ -50,7 +50,7 @@ vim.api.nvim_create_autocmd({ "CursorMoved", "CursorHold", "BufEnter", "Diagnost
     -- Echo after cursor redraw; CursorHold alone waits for 'updatetime'
     -- (normally four seconds) and does not run again without new input.
     vim.defer_fn(function()
-      if request ~= pending or vim.api.nvim_get_mode().mode ~= "n" then
+      if request ~= pending or not vim.lsp.is_enabled("harper_ls") or vim.api.nvim_get_mode().mode ~= "n" then
         return
       end
       local diagnostics = {}
@@ -96,4 +96,17 @@ vim.api.nvim_create_autocmd({ "InsertEnter", "BufLeave" }, {
   end,
 })
 
-vim.lsp.enable("harper_ls")
+vim.api.nvim_create_user_command("HarperToggle", function()
+  local enabled = not vim.lsp.is_enabled("harper_ls")
+  vim.g.harper_enabled = enabled
+  pending = pending + 1
+  clear_message()
+  vim.lsp.enable("harper_ls", enabled)
+  vim.notify("Harper " .. (enabled and "enabled" or "disabled"))
+end, { desc = "Toggle Harper checking in all buffers", force = true })
+
+-- Keep the chosen state when this file is sourced again in the same session.
+if vim.g.harper_enabled == nil then
+  vim.g.harper_enabled = true
+end
+vim.lsp.enable("harper_ls", vim.g.harper_enabled)

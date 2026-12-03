@@ -10,3 +10,8 @@ end, {
   silent = true,
   desc = "Toggle spell checking",
 })
+
+vim.keymap.set("n", "<leader>h", "<cmd>HarperToggle<CR>", {
+  silent = true,
+  desc = "Toggle Harper checking",
+})

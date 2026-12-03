@@ -22,11 +22,15 @@ cd environment
 
 Launch Neovim once to install plugins with Neovim's built-in package manager.
 
-### Harper user dictionary
+### Harper
 
-Harper stores words added to the user dictionary in `nvim/harper-dict.txt`
-through the Neovim config symlink created by `setup.sh`. Commit and push changes
-to that file, then pull on your other computers to share new words.
+Harper is enabled by default. Press `\h` in Normal mode or run `:HarperToggle`
+to turn checking off or on for all buffers. Turning it off stops Harper and
+removes its diagnostics while preserving diagnostics from other tools.
+
+Harper stores words added to the user dictionary in
+`~/Dropbox/harper/harper-dict.txt`. The dictionary is synced through Dropbox
+and is not tracked in this repository.
 
 ### Formatters (NeoFormat)
 
