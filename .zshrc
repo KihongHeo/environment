@@ -114,6 +114,13 @@ if [ $(uname) = 'Linux' ]; then
 else
   export LSCOLORS='ExFxCxDxBxegedabagaced'
   export PATH="$HOME/.elan/bin:$HOME/.cargo/bin:$HOME/.rbenv/shims:$HOME/usr/bin/:/usr/local/opt/llvm/bin:/opt/homebrew/bin:$PATH"
+  # shift + enter to insert newline in zsh
+  insert-newline() {
+    LBUFFER+=$'\n'
+  }
+  zle -N insert-newline
+  bindkey $'\e[13;2u' insert-newline
+
   eval "$(rbenv init -)"
 fi
 
