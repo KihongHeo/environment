@@ -12,6 +12,14 @@ cd environment
 - Color Scheme: [Argonaut](https://github.com/mbadolato/iTerm2-Color-Schemes)
 - Font: [Hack Nerd Font](https://www.nerdfonts.com/)
 
+### tmux and Korean input
+
+Ctrl+A–Z also work with the macOS two-set Korean input source, including
+Ctrl+C and the Ctrl+A tmux prefix. Extended key reporting is enabled only
+when an application requests it.
+
+Apply changes to a running tmux server with `tmux source-file ~/.tmux.conf`.
+
 ## Shell
 
 - [Oh My Zsh](https://ohmyz.sh)

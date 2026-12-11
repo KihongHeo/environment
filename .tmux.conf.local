@@ -276,8 +276,39 @@ tmux_conf_copy_to_os_clipboard=false
 # this is the place to override or undo settings
 
 set -g default-terminal 'tmux-256color'
-set -s extended-keys always
+# Only send extended sequences to applications that request them.
+set -s extended-keys on
 set -as terminal-features ',xterm*:extkeys'
+
+# macOS Korean (two-set) input can report Ctrl+letters as Ctrl+Hangul in
+# CSI-u mode (for example, Ctrl+c becomes ESC [12618;5u = Ctrl+ㅊ).
+# Reprocess the equivalent Latin key so tmux prefixes/bindings work too.
+bind -n C-ㅁ send-keys -K C-a
+bind -n C-ㅠ send-keys -K C-b
+bind -n C-ㅊ send-keys -K C-c
+bind -n C-ㅇ send-keys -K C-d
+bind -n C-ㄷ send-keys -K C-e
+bind -n C-ㄹ send-keys -K C-f
+bind -n C-ㅎ send-keys -K C-g
+bind -n C-ㅗ send-keys -K C-h
+bind -n C-ㅑ send-keys -K C-i
+bind -n C-ㅓ send-keys -K C-j
+bind -n C-ㅏ send-keys -K C-k
+bind -n C-ㅣ send-keys -K C-l
+bind -n C-ㅡ send-keys -K C-m
+bind -n C-ㅜ send-keys -K C-n
+bind -n C-ㅐ send-keys -K C-o
+bind -n C-ㅔ send-keys -K C-p
+bind -n C-ㅂ send-keys -K C-q
+bind -n C-ㄱ send-keys -K C-r
+bind -n C-ㄴ send-keys -K C-s
+bind -n C-ㅅ send-keys -K C-t
+bind -n C-ㅕ send-keys -K C-u
+bind -n C-ㅍ send-keys -K C-v
+bind -n C-ㅈ send-keys -K C-w
+bind -n C-ㅌ send-keys -K C-x
+bind -n C-ㅛ send-keys -K C-y
+bind -n C-ㅋ send-keys -K C-z
 
 # increase history size
 #set -g history-limit 10000
