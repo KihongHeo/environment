@@ -28,6 +28,8 @@ vim.api.nvim_set_hl(0, "ALEWarningSign", {
 })
 
 vim.g.ale_linters = {
+  -- lean.nvim already runs the Lean language server.
+  lean = {},
   ocaml = { "merlin" },
   python = {},
   tex = { "chktex" },

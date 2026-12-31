@@ -15,6 +15,17 @@ vim.g.lean_config = {
   },
 }
 
+vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("config_lean_navigation", { clear = true }),
+  pattern = "lean",
+  callback = function(event)
+    vim.keymap.set("n", "gd", vim.lsp.buf.definition, {
+      buffer = event.buf,
+      desc = "Go to Lean definition",
+    })
+  end,
+})
+
 local abbreviations_group = vim.api.nvim_create_augroup("config_lean_abbreviations", { clear = true })
 
 vim.api.nvim_create_autocmd("FileType", {
